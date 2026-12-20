@@ -57,6 +57,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Identifica riscos e orienta correções defensivas em código e ambientes autorizados | "Revise este código e explique os riscos e as correções." |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
@@ -140,3 +141,30 @@ Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um 
 O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
 
 Bons estudos, e vem com a gente. 🚀
+
+
+---
+
+## Especialização GuardAI: cibersegurança defensiva
+
+Este fork amplia o DIO Agent com uma especialização em análise defensiva de vulnerabilidades. O agente ajuda a revisar código e configurações, explicar causas raiz, avaliar impacto e orientar correções em ambientes próprios ou explicitamente autorizados.
+
+### O que foi criado e alterado
+- `skills/vulnerability-analysis/SKILL.md`: fluxo de análise, classificação, priorização, correção e validação segura.
+- `skills/vulnerability-analysis/README.md`: documentação da nova skill.
+- `agent/knowledge/security-basics.md`: fundamentos, tríade CIA, SQL Injection, severidade e referências.
+- `agent/persona.md`: orientação para atuar como mentor de cibersegurança defensiva.
+- `AGENTS.md` e `README.md`: registro e descoberta da nova skill.
+- `examples/sql-injection-lab/`: laboratório local com exemplo vulnerável e versão corrigida usando consultas parametrizadas.
+
+### Melhoria escolhida
+A melhoria central é exigir contexto e autorização antes de orientar comandos em servidores, começar por revisão menos intrusiva e apresentar achados com evidências, impacto, severidade justificada, correção e validação. O agente também diferencia CWE/OWASP de MITRE ATT&CK.
+
+### Laboratório demonstrativo
+Com Python 3, abra a pasta `examples/sql-injection-lab` e execute `python vulnerable_app.py` para examinar o exemplo intencionalmente vulnerável ou `python app.py` para observar a versão corrigida. O laboratório usa SQLite em memória, dados fictícios e não abre portas de rede. Consulte o README dentro da pasta antes de executar.
+
+### Como executar o agente
+Siga os passos de instalação e execução do harness descritos neste README e na documentação oficial do harness escolhido. Abra a pasta raiz deste repositório (a que contém `AGENTS.md`) no harness. O harness deve carregar as instruções do agente e permitir conversar com ele. A execução do laboratório Python é separada da execução do harness.
+
+### Uso responsável
+Use a skill apenas em código, aplicações e infraestrutura próprios ou com autorização explícita. Não publique credenciais, tokens, chaves privadas ou dados reais. Os exemplos são educativos e não substituem uma auditoria completa.
