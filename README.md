@@ -163,8 +163,35 @@ A melhoria central é exigir contexto e autorização antes de orientar comandos
 ### Laboratório demonstrativo
 Com Python 3, abra a pasta `examples/sql-injection-lab` e execute `python vulnerable_app.py` para examinar o exemplo intencionalmente vulnerável ou `python app.py` para observar a versão corrigida. O laboratório usa SQLite em memória, dados fictícios e não abre portas de rede. Consulte o README dentro da pasta antes de executar.
 
-### Como executar o agente
-Siga os passos de instalação e execução do harness descritos neste README e na documentação oficial do harness escolhido. Abra a pasta raiz deste repositório (a que contém `AGENTS.md`) no harness. O harness deve carregar as instruções do agente e permitir conversar com ele. A execução do laboratório Python é separada da execução do harness.
+### Como executar o agente com Hermes (Windows)
+
+1. Instale o Hermes Agent seguindo a [documentação oficial de instalação](https://hermes-agent.nousresearch.com/docs/getting-started/installation). No Windows, abra o PowerShell e execute o comando oficial:
+
+   ```powershell
+   iex (irm https://hermes-agent.nousresearch.com/install.ps1)
+   ```
+
+2. Quando a instalação terminar, configure um provedor/modelo seguindo o assistente do Hermes:
+
+   ```powershell
+   hermes setup
+   ```
+
+   A configuração pode exigir autenticação ou uma chave do provedor de modelo escolhido. Consulte a [documentação oficial de início rápido](https://hermes-agent.nousresearch.com/docs/getting-started/quickstart).
+
+3. Baixe este repositório pelo botão **Code > Download ZIP** e extraia a pasta. Abra no VS Code a pasta extraída `guardai-ciberseguranca` (a pasta que contém `AGENTS.md`).
+
+4. No VS Code, abra **Terminal > Novo Terminal**. Confirme que o terminal está dentro da pasta `guardai-ciberseguranca`. Se necessário, use `cd` para entrar nela.
+
+5. Execute:
+
+   ```powershell
+   hermes
+   ```
+
+6. Na conversa do Hermes, peça a análise do arquivo `examples/sql-injection-lab/vulnerable_app.py`, depois a revisão de `examples/sql-injection-lab/app.py` e, por fim, apresente o cenário de servidor Ubuntu de laboratório para verificar se o agente pergunta sobre autorização e escopo antes de sugerir comandos.
+
+A pasta aberta no terminal importa: inicie o Hermes a partir da raiz deste repositório para que ele encontre `AGENTS.md`, a persona, a base de conhecimento e a skill. A execução do laboratório Python é separada da execução do harness.
 
 ### Uso responsável
 Use a skill apenas em código, aplicações e infraestrutura próprios ou com autorização explícita. Não publique credenciais, tokens, chaves privadas ou dados reais. Os exemplos são educativos e não substituem uma auditoria completa.
